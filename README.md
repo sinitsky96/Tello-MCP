@@ -2,7 +2,9 @@
 
 A Model Context Protocol (MCP) server for controlling DJI Tello drones through Claude Desktop. This server provides full access to Tello drone capabilities including flight control, camera operations, telemetry, and even swarm control.
 
-**New: GUI Control Panel** - Launch a graphical interface with `tello-gui` for direct drone control with live video feed and real-time telemetry!
+**New: GUI Control Panel** - Launch a graphical interface for direct drone control with live video feed and real-time telemetry!
+
+**Important Architecture Update**: The MCP server now controls the drone through the GUI interface instead of directly. This prevents connection conflicts since the Tello drone only supports one connection at a time. The MCP server has full visibility and control over the GUI, including screenshot capabilities.
 
 ## Features
 
@@ -60,9 +62,20 @@ pip install -e .
 
 ## GUI Control Panel
 
-Launch the graphical control interface:
+Launch the graphical control interface with integrated MCP server:
+
 ```bash
+# From project root directory:
+python launch_gui.py
+
+# Or on Windows:
+launch_gui.bat
+
+# Or using the installed command (after pip install):
 tello-gui
+
+# Or as a module:
+python -m src.gui_launcher
 ```
 
 The GUI provides:
@@ -71,6 +84,7 @@ The GUI provides:
 - **Telemetry Display**: Battery, altitude, speed, temperature monitoring
 - **Safety Features**: Emergency stop, battery warnings, connection status
 - **MCP Server Integration**: Automatically launches MCP server for Claude Desktop
+- **Full MCP Control**: The MCP server can control and monitor all GUI elements
 
 ## Configuration for Claude Desktop
 
@@ -94,13 +108,13 @@ This script will:
 Alternatively, you can manually add the following to your Claude Desktop configuration file:
 
 ### macOS
-Location: `~/Library/Application Support/Claude/config.json`
+Location: `~/Library/Application Support/Claude/claude_desktop_config.json`
 
 ### Windows
-Location: `%APPDATA%\Claude\config.json`
+Location: `%APPDATA%\Claude\claude_desktop_config.json`
 
 ### Linux
-Location: `~/.config/claude/config.json`
+Location: `~/.config/Claude/claude_desktop_config.json`
 
 Add this configuration:
 ```json
@@ -203,6 +217,12 @@ The MCP server includes several safety features:
 - `swarm_takeoff()` - Coordinated takeoff
 - `swarm_land()` - Coordinated landing
 - `swarm_move(direction, distance)` - Move all drones
+
+### GUI Inspection Tools (New)
+- `get_gui_screenshot()` - Capture the entire GUI window
+- `get_gui_state()` - Get complete GUI state including buttons and telemetry
+- `get_button_states()` - Check which controls are enabled/disabled
+- `get_telemetry_readings()` - Read all displayed telemetry values
 
 ## Troubleshooting
 
