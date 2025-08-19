@@ -299,7 +299,6 @@ class ControlPanel:
             self.connect_btn.configure(text="Connected", fg_color=COLORS['success'])
             self.disconnect_btn.configure(state="normal")
             
-            messagebox.showinfo("Success", f"Connected! Battery: {status.battery}%")
             
         except Exception as e:
             self.connect_btn.configure(text="Connect", state="normal")
