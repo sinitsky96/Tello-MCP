@@ -2,9 +2,7 @@
 
 A Model Context Protocol (MCP) server for controlling DJI Tello drones through Claude Desktop. This server provides full access to Tello drone capabilities including flight control, camera operations, telemetry, and even swarm control.
 
-**New: GUI Control Panel** - Launch a graphical interface for direct drone control with live video feed and real-time telemetry!
 
-**Important Architecture Update**: The MCP server now controls the drone through the GUI interface instead of directly. This prevents connection conflicts since the Tello drone only supports one connection at a time. The MCP server has full visibility and control over the GUI, including screenshot capabilities.
 
 ## Features
 
@@ -75,7 +73,7 @@ launch_gui.bat
 tello-gui
 
 # Or as a module:
-python -m src.gui_launcher
+python -m src.gui.main_window
 ```
 
 The GUI provides:
@@ -154,12 +152,8 @@ Once configured, you can control your Tello drone through Claude Desktop using n
 ### Advanced Operations
 - "Do a left flip"
 - "Fly to coordinates x=100, y=50, z=80 at speed 50"
-- "Enable mission pad detection"
 
-### Swarm Control
-- "Create a swarm with drones at IPs 192.168.1.1 and 192.168.1.2"
-- "Make all drones take off"
-- "Move the swarm forward 100cm"
+Note: Mission pad detection and swarm control features are available through the GUI interface but not currently exposed through the MCP server for Claude Desktop control.
 
 ## Safety Features
 
@@ -206,12 +200,12 @@ The MCP server includes several safety features:
 - `get_temperature()` - Drone temperature
 - `get_flight_time()` - Flight duration
 
-### Mission Pad Tools
+### Mission Pad Tools (Available in GUI only)
 - `enable_mission_pads()` - Enable detection
 - `disable_mission_pads()` - Disable detection
 - `set_mission_pad_detection_direction(direction)` - Set detection angle
 
-### Swarm Tools
+### Swarm Tools (Available in GUI only)
 - `create_swarm(ips)` - Initialize swarm
 - `swarm_connect()` - Connect all drones
 - `swarm_takeoff()` - Coordinated takeoff
